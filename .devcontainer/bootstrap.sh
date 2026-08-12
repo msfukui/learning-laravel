@@ -64,5 +64,5 @@ echo "==> .env を compose.yaml 向けに設定"
 } > .env.bootstrap && mv .env.bootstrap .env
 
 echo
-echo "完了しました。VS Code でこのフォルダを開き、"
+echo "完了しました。VS Code or PHPStorm or IntelliJ IDEA でこのフォルダを開き、"
 echo '"Dev Containers: Reopen in Container" を実行してください。'
