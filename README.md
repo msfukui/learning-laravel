@@ -9,7 +9,7 @@ dev container 経由で Laravel Sail を使います。ホストに必要なの�
 
 | ファイル | 役割 |
 | --- | --- |
-| `compose.yaml` | Sail のスタック定義 (PHP 8.5 + MariaDB 11) |
+| `compose.yaml` | Sail のスタック定義 (PHP 8.5 単体、DB は SQLite) |
 | `.devcontainer/devcontainer.json` | `laravel.test` サービスに接続する dev container |
 | `.devcontainer/bootstrap.sh` | Laravel 本体と Sail を用意する初回セットアップ |
 
@@ -22,8 +22,15 @@ dev container 経由で Laravel Sail を使います。ホストに必要なの�
 ./.devcontainer/bootstrap.sh
 ```
 
-Docker コンテナ内の Composer で `laravel/laravel` の作成と `laravel/sail` の追加を行い、
-`.env` を MariaDB サービス向けに設定します。ホストの PHP は使いません。
+Docker コンテナ内の Composer で `laravel/laravel` の作成と `laravel/sail` の追加を行います。
+ホストの PHP は使いません。
+
+DB は Laravel 既定の SQLite (`database/database.sqlite`) をそのまま使うため、`.env` の
+DB 設定は変更しません。スクリプトが追記するのは `compose.yaml` が参照する
+`WWWUSER` / `WWWGROUP` だけです。`.env` はコミット対象外 (skeleton の `.gitignore` に
+含まれる) なので、コミットされる `.env.example` にも同じ項目を追記します。ただし
+実際の `id -u` / `id -g` は `.env` 側にのみ書き、`.env.example` には環境非依存の
+既定値 (1000) を置きます。
 
 その後 IDE から dev container を開くと、`laravel.test` コンテナの中で作業できます。
 
@@ -57,7 +64,8 @@ npm run dev
 
 `sail` は bash スクリプトなので、こちらもホストの PHP は不要です。
 
-アプリは http://localhost 、Vite は 5173、MariaDB は 3306 で公開されます。
+アプリは http://localhost:8000 、Vite は 5173 で公開されます。skeleton の
+`APP_URL` の既定値に合わせてあり、変えたい場合は `.env` の `APP_PORT` で上書きできます。
 
 ### Xdebug
 

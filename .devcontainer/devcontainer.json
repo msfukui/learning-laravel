@@ -15,13 +15,8 @@
 			],
 			"settings": {}
 		},
-		// "backend" は意図的に指定しない。指定するとコンテナ内で動くバックエンド IDE が
-		// それに固定されるため、接続元の IDE (IntelliJ IDEA Ultimate / PhpStorm) に
-		// 合わせて選ばれるようにしておく。
 		"jetbrains": {
 			"plugins": [
-				// IDEA Ultimate のバックエンドに PHP サポートを入れる。
-				// PhpStorm ではバンドル済みのため実質的に何も起きない。
 				"com.jetbrains.php",
 				"de.espend.idea.laravel"
 			],
@@ -30,6 +25,5 @@
 	},
 	"remoteUser": "sail",
 	"postCreateCommand": "chown -R 1000:1000 /var/www/html 2>/dev/null || true",
-	"forwardPorts": [80, 5173],
 	"shutdownAction": "stopCompose"
 }
