@@ -47,11 +47,20 @@ npm run dev
 ホスト側のターミナルから操作したい場合は `sail` 経由になります。
 
 ```bash
-./vendor/bin/sail up -d
 ./vendor/bin/sail artisan migrate
+./vendor/bin/sail shell
 ```
 
-`sail` は bash スクリプトなので、こちらもホストの PHP は不要です。
+**dev container を開いている間に `sail up` を実行しないでください。** IDE と `sail` は
+同じ compose プロジェクト (`learning-laravel`) を操作するため、`-d` なしの `sail up` は
+起動中のコンテナにアタッチします。この状態で Ctrl+C を押したりターミナルを閉じたりすると
+コンテナごと停止し、IDE の dev container 接続が切れます。
+
+dev container を開いた時点で IDE がスタックを起動済みなので、そもそも `sail up` は不要です。
+上記の `artisan` や `shell` は起動中なら `docker compose exec` に委譲されるため安全です。
+
+dev container を使わずホストだけで起動したい場合は `./vendor/bin/sail up -d` を使います
+(`-d` を付けてアタッチしないこと)。
 
 アプリは http://localhost:8080 、Vite は 5173 で公開されます。
 変えたい場合は `.env` の `APP_PORT` で上書きできます。
