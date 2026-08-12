@@ -33,9 +33,6 @@ Docker コンテナ内の Composer で `laravel/laravel` の作成と `laravel/s
 `devcontainer.json` では `customizations.jetbrains.backend` を**あえて指定していません**。
 指定するとコンテナ内で動くバックエンド IDE が固定されてしまうため、接続元の IDE
 (IDEA Ultimate なら IntelliJ、PhpStorm なら PhpStorm) に合わせて選ばれるようにしています。
-IDEA Ultimate のバックエンドでも PHP を扱えるよう、`customizations.jetbrains.plugins` に
-PHP プラグイン (`com.jetbrains.php`) と Laravel プラグイン (`de.espend.idea.laravel`) を
-指定してあります。PhpStorm では PHP はバンドル済みなので、この指定は実質的に無視されます。
 
 ### 日常の操作
 

@@ -8,15 +8,11 @@
 	"workspaceFolder": "/var/www/html",
 	"customizations": {
 		"vscode": {
-			"extensions": [
-				"laravel.vscode-laravel"
-			],
+			"extensions": [],
 			"settings": {}
 		},
 		"jetbrains": {
-			"plugins": [
-				"com.jetbrains.php"
-			],
+			"plugins": [],
 			"settings": {}
 		}
 	},
