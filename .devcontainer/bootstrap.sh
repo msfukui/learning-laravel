@@ -7,6 +7,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
 
+APP_PORT="${APP_PORT:-8080}"
+
 if [ -f artisan ]; then
     echo "artisan が既に存在します。セットアップ済みのため何もしません"
     exit 0
@@ -43,9 +45,11 @@ apply_sail_env() {
 
     {
         # 既存の該当行と、前回このスクリプトが付けたマーカー行を落としてから書き直す
-        grep -vE '^[[:space:]]*#?[[:space:]]*(WWWUSER=|WWWGROUP=)|^# --- Laravel Sail' "$target" \
+        grep -vE '^[[:space:]]*#?[[:space:]]*(APP_URL=|APP_PORT=|WWWUSER=|WWWGROUP=)|^# --- Laravel Sail' "$target" \
             | awk 'NF { for (i = 0; i < held; i++) print ""; held = 0; print; next } { held++ }' || true
         printf '\n# --- Laravel Sail (compose.yaml が参照する) ---\n'
+        printf 'APP_URL=http://localhost:%s\n' "$APP_PORT"
+        printf 'APP_PORT=%s\n' "$APP_PORT"
         printf 'WWWUSER=%s\n' "$wwwuser"
         printf 'WWWGROUP=%s\n' "$wwwgroup"
     } > "$target.bootstrap" && mv "$target.bootstrap" "$target"
