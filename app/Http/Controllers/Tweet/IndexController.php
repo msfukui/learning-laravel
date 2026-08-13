@@ -10,9 +10,6 @@ use Illuminate\View\View;
 
 class IndexController extends Controller
 {
-    /**
-     * Handle the incoming request.
-     */
     public function __invoke(Request $request): View
     {
         return view('tweet.index')
