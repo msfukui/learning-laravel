@@ -30,6 +30,7 @@ services:
         ports:
             - '${FORWARD_DB_PORT:-3308}:3306'
         environment:
+            LANG: C.UTF-8
             MYSQL_ROOT_PASSWORD: '${DB_PASSWORD:-password}'
             MYSQL_ROOT_HOST: '%'
             MYSQL_DATABASE: '${DB_DATABASE:-laravel}'
