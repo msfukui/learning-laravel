@@ -9,7 +9,7 @@ dev container 経由で Laravel Sail を使います。ホストに必要なの�
 
 | ファイル | 役割 |
 | --- | --- |
-| `compose.yaml` | Sail のスタック定義 (PHP 8.5 単体、DB は SQLite) |
+| `compose.yaml` | Sail のスタック定義 (PHP 8.5 + MySQL 8.4。アプリの既定 DB は SQLite) |
 | `.devcontainer/devcontainer.json` | `laravel.test` サービスに接続する dev container |
 | `.devcontainer/bootstrap.sh` | Laravel 本体と Sail を用意する初回セットアップ |
 
@@ -64,6 +64,45 @@ dev container を使わずホストだけで起動したい場合は `./vendor/b
 
 アプリは http://localhost:8080 、Vite は 5173 で公開されます。
 変えたい場合は `.env` の `APP_PORT` で上書きできます。
+
+### MySQL
+
+`mysql` サービス (MySQL 8.4) が同梱されています。CLI はこれで開きます。
+
+```bash
+./vendor/bin/sail mysql
+```
+
+`sail` の `mysql` コマンドはサービス名が `mysql` であることを前提に
+`docker compose exec mysql ...` を実行するため、**サービス名は変更しないでください。**
+
+ホストからは **3308 番**で接続できます (3306 と 3307 は他プロジェクトが使用中のため)。
+変えたい場合は `.env` の `FORWARD_DB_PORT` で上書きできます。
+
+| 項目 | 値 |
+| --- | --- |
+| データベース | `laravel` (テスト用に `testing` も自動作成) |
+| ユーザー | `sail` / パスワード `password` |
+| ホスト | コンテナ間は `mysql`、ホストからは `127.0.0.1:3308` |
+
+**アプリの接続先は既定では SQLite です。** MySQL に切り替えるには `.env` を
+次のようにします。
+
+```
+DB_CONNECTION=mysql
+DB_HOST=mysql
+DB_PORT=3306
+DB_DATABASE=laravel
+DB_USERNAME=sail
+DB_PASSWORD=password
+```
+
+切り替えたら `./vendor/bin/sail artisan migrate` を実行してください。
+
+なお `compose.yaml` の MySQL の設定値を `${DB_DATABASE:-laravel}` のような形にしてあるのは、
+SQLite のままでも MySQL コンテナが正しい値で起動できるようにするためです。`.env` に
+`DB_DATABASE=laravel` と書くと SQLite はそれをファイルパスとして扱って壊れるので、
+SQLite を使う間は `DB_*` を未設定のままにしておく必要があります。
 
 ### Xdebug
 
