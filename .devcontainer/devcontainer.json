@@ -16,9 +16,6 @@
 			"settings": {}
 		}
 	},
-	// Sail の entrypoint を有効にするため false とする
-	// 既定値の true の場合 IDE が keep-alive loop に差し替えてしまうため
-	"overrideCommand": false,
 	"remoteUser": "sail",
 	"postCreateCommand": "chown -R 1000:1000 /var/www/html 2>/dev/null || true",
 	"shutdownAction": "stopCompose"
