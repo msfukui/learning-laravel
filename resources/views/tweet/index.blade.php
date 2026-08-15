@@ -8,6 +8,8 @@
 </head>
 <body>
     <h1>つぶやきアプリ</h1>
-    <p>{{ $name }}</p>
+    @foreach ($tweets as $tweet)
+        <p>{{ $tweet->content }}</p>
+    @endforeach
 </body>
 </html>
