@@ -9,7 +9,7 @@
 <body>
 <h1>つぶやきを編集する</h1>
 <div>
-    <a href="{{ route('tweet.index') }}">< 戻る</a>
+    <a href="{{ route('tweet.index') }}">&lt; 戻る</a>
     <p>投稿フォーム</p>
     @if (session('feedback.success'))
         <p style="color: green;">{{ session('feedback.success') }}</p>
@@ -19,7 +19,7 @@
         @csrf
         <label for="tweet-content">つぶやき</label>
         <span>140文字まで</span>
-        <textarea id="tweet-content" type="text" name="tweet" placeholder="つぶやきを入力">{{ $tweet->content }}</textarea>
+        <textarea id="tweet-content" name="tweet" placeholder="つぶやきを入力">{{ $tweet->content }}</textarea>
         @error('tweet')
         <p style="color: red;">{{ $message }}</p>
         @enderror
